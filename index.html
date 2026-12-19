@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#7651d8">
+<title>MINDY - Assistant personnel</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f5fc;color:#29243a;font-family:Arial,sans-serif}
+header{background:#7651d8;color:white;padding:25px 20px 30px;border-radius:0 0 25px 25px}
+.logo{font-size:27px;font-weight:bold;letter-spacing:2px}
+header p{opacity:.9}
+main{padding:20px;max-width:650px;margin:auto}
+h2{font-size:21px}
+.welcome{margin:20px 0}
+.card{background:white;border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 3px 15px #30205b0c}
+.card h3{margin:0 0 8px;color:#6847c5}
+.card p{color:#777;line-height:1.5}
+button{border:0;border-radius:12px;padding:13px 16px;background:#7651d8;color:white;font-weight:bold;cursor:pointer}
+input,textarea{width:100%;padding:14px;border:1px solid #e4dff0;border-radius:12px;font-size:15px;margin:8px 0}
+textarea{min-height:90px}
+nav{display:flex;justify-content:space-around;position:sticky;bottom:0;background:white;padding:13px 3px;box-shadow:0 -3px 15px #0000000c}
+nav button{background:white;color:#7651d8;padding:9px 5px;font-size:12px}
+.page{display:none}
+.page.active{display:block}
+.item{padding:12px 0;border-bottom:1px solid #eee}
+.small{font-size:12px;color:#888}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">✦ MINDY</div>
+<p>Ton assistant personnel intelligent</p>
+</header>
+
+<main>
+<section id="home" class="page active">
+<div class="welcome">
+<h2>Bonjour ! 👋</h2>
+<p>Bienvenue sur ton espace personnel.</p>
+</div>
+<div class="card">
+<h3>✦ Ton assistant IA</h3>
+<p>Une question, un courrier à rédiger ou besoin d'aide ? MINDY est là pour toi.</p>
+<button onclick="show('assistant')">Discuter avec MINDY</button>
+</div>
+<div class="card">
+<h3>📅 Organisation</h3>
+<p>Retrouve tes tâches et organise tes journées.</p>
+<button onclick="show('tasks')">Mes tâches</button>
+</div>
+<div class="card">
+<h3>💰 Mon budget</h3>
+<p>Garde un œil sur tes dépenses.</p>
+<button onclick="show('budget')">Gérer mon budget</button>
+</div>
+<div class="card">
+<h3>⭐ MINDY Premium</h3>
+<p>Découvre les abonnements et fonctionnalités supplémentaires.</p>
+<button onclick="show('premium')">Découvrir</button>
+</div>
+</section>
+
+<section id="assistant" class="page">
+<h2>✦ Assistant IA</h2>
+<div class="card">
+<p>Bonjour ! Je suis MINDY. Comment puis-je t'aider ?</p>
+<p class="small">Version de démonstration : la connexion à l'intelligence artificielle sera activée dans une prochaine étape.</p>
+<div id="messages"></div>
+<textarea id="question" placeholder="Écris ton message ici..."></textarea>
+<button onclick="sendMessage()">Envoyer</button>
+</div>
+</section>
+
+<section id="tasks" class="page">
+<h2>📅 Mes tâches</h2>
+<div class="card">
+<input id="taskInput" placeholder="Ajouter une tâche...">
+<button onclick="addTask()">Ajouter</button>
+<div id="taskList"></div>
+</div>
+</section>
+
+<section id="budget" class="page">
+<h2>💰 Mon budget</h2>
+<div class="card">
+<label>Mes revenus (€)</label>
+<input id="income" type="number" placeholder="Ex : 1800">
+<label>Mes dépenses (€)</label>
+<input id="expenses" type="number" placeholder="Ex : 900">
+<button onclick="calculate()">Calculer mon solde</button>
+<h3 id="balance">Mon solde apparaîtra ici</h3>
+</div>
+</section>
+
+<section id="premium" class="page">
+<h2>⭐ Les offres MINDY</h2>
+<div class="card">
+<h3>Gratuit</h3>
+<p>Découvrir MINDY et ses fonctionnalités essentielles.</p>
+<strong>0 €</strong>
+</div>
+<div class="card">
+<h3>Premium Mensuel</h3>
+<p>Accès aux fonctionnalités Premium.</p>
+<strong>5,99 € / mois</strong>
+</div>
+<div class="card">
+<h3>Premium Annuel</h3>
+<p>Un abonnement annuel à tarif avantageux.</p>
+<strong>49,99 € / an</strong>
+</div>
+<p class="small">Abonnements présentés à titre indicatif. Paiements non activés.</p>
+</section>
+</main>
+
+<nav>
+<button onclick="show('home')">🏠<br>Accueil</button>
+<button onclick="show('assistant')">✦<br>Assistant</button>
+<button onclick="show('tasks')">📅<br>Tâches</button>
+<button onclick="show('budget')">💰<br>Budget</button>
+<button onclick="show('premium')">⭐<br>Premium</button>
+</nav>
+
+<script>
+function show(id){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+window.scrollTo(0,0);
+}
+function sendMessage(){
+let q=document.getElementById('question');
+if(!q.value.trim())return;
+let m=document.getElementById('messages');
+let p=document.createElement('p');
+p.textContent="Toi : "+q.value;
+m.appendChild(p);
+let r=document.createElement('p');
+r.textContent="MINDY : Merci pour ton message ! Mon intelligence artificielle sera bientôt connectée.";
+m.appendChild(r);
+q.value="";
+}
+function addTask(){
+let i=document.getElementById('taskInput');
+if(!i.value.trim())return;
+let d=document.createElement('div');
+d.className='item';
+let c=document.createElement('input');
+c.type='checkbox';
+c.style.width='auto';
+d.appendChild(c);
+d.appendChild(document.createTextNode(' '+i.value));
+document.getElementById('taskList').appendChild(d);
+i.value='';
+}
+function calculate(){
+let a=Number(document.getElementById('income').value)||0;
+let b=Number(document.getElementById('expenses').value)||0;
+document.getElementById('balance').textContent="Solde : "+(a-b).toFixed(2)+" €";
+}
+</script>
+</body>
+</html>
